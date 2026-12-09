@@ -1,206 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101d2d">
-  <title>Falco Station Monitor</title>
+  <meta name="theme-color" content="#0b1421">
+  <meta name="description" content="Falco Station Monitor - متابعة تشغيل المحطة وساعات التشغيل والتعويضات">
+  <title>Falco Station Monitor | سنتر الصقر</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">F</div>
-      <div>
-        <h1>FALCO <span>STATION</span></h1>
-        <p>نظام مراقبة وتشغيل المحطة</p>
-      </div>
-    </div>
-    <div class="connection">
-      <span id="connectionDot"></span>
-      <span id="connectionText">جارٍ الاتصال...</span>
-    </div>
-  </header>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">F</div><div><h1>FALCO <span>STATION</span></h1><p>نظام مراقبة وتشغيل المحطة</p></div></div>
+  <div class="connection"><span id="connectionDot"></span><span id="connectionText">جارٍ الاتصال...</span></div>
+</header>
+<main class="container">
+  <section class="welcome">
+    <div><span class="eyebrow">لوحة التحكم الرئيسية</span><h2>متابعة تشغيل المحطة</h2><p>تسجيل التشغيل والإيقاف، ومتابعة المستهدف والتعويضات والأرشيف.</p></div>
+    <div class="today-box"><span>تاريخ اليوم</span><strong id="todayDate">--</strong></div>
+  </section>
 
-  <main class="container">
-    <section class="welcome">
-      <div>
-        <span class="eyebrow">لوحة التحكم الرئيسية</span>
-        <h2>متابعة تشغيل المحطة</h2>
-        <p>تسجيل حركات التشغيل والإيقاف ومراجعة ساعات العمل.</p>
-      </div>
-      <div class="today-box">
-        <span>تاريخ اليوم</span>
-        <strong id="todayDate">--</strong>
-      </div>
+  <section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">▶</span><p>ساعات التشغيل</p><strong id="runHours">0.00</strong><small>ساعة خلال الشهر</small></article>
+    <article class="stat-card"><span class="stat-icon stop-icon">Ⅱ</span><p>ساعات التوقف</p><strong id="stopHours">0.00</strong><small>ساعة خلال الشهر</small></article>
+    <article class="stat-card"><span class="stat-icon percent-icon">%</span><p>نسبة التشغيل</p><strong id="runPercent">0%</strong><small>من الوقت المحسوب</small></article>
+    <article class="stat-card"><span class="stat-icon debt-icon">↻</span><p>رصيد التعويض المتبقي</p><strong id="compBalance">0.00</strong><small>ساعة مستحقة</small></article>
+  </section>
+
+  <section class="content-grid">
+    <section class="panel form-panel">
+      <div class="section-heading"><div><span class="eyebrow">تسجيل جديد</span><h3>تسجيل حركة المحطة</h3></div><span class="live-badge">● مباشر</span></div>
+      <form id="eventForm">
+        <label for="station">اسم المحطة</label><input id="station" type="text" placeholder="اكتب اسم المحطة" autocomplete="organization" required>
+        <label for="operator">اسم المشغل</label><input id="operator" type="text" placeholder="اكتب اسم المشغل" autocomplete="name" required>
+        <label>نوع الحركة</label>
+        <div class="type-options">
+          <label class="type-option start-option"><input type="radio" name="type" value="تشغيل" checked><span>▶ تشغيل المحطة</span></label>
+          <label class="type-option stop-option"><input type="radio" name="type" value="إيقاف"><span>Ⅱ إيقاف المحطة</span></label>
+        </div>
+        <div id="seasonGroup">
+          <label for="season">نظام التشغيل لهذا اليوم</label>
+          <select id="season" required><option value="">اختر النظام عند أول تشغيل اليوم</option><option value="winter">شتوي — 06:00 ص إلى 12:00 منتصف الليل</option><option value="summer">صيفي — 16:00 م إلى 10:00 ص اليوم التالي</option></select>
+          <p id="seasonHint" class="hint">يُحدد النظام عند أول تشغيل في اليوم، ويظل ثابتًا لهذا اليوم.</p>
+        </div>
+        <div class="form-row">
+          <div><label for="eventDate">التاريخ</label><input id="eventDate" type="date" min="2026-12-01" required></div>
+          <div><label for="eventTime">الوقت</label><input id="eventTime" type="time" required></div>
+        </div>
+        <div id="reasonGroup" class="hidden">
+          <label for="reason">سبب الإيقاف</label>
+          <select id="reason">
+            <option value="">اختر سبب الإيقاف</option>
+            <option value="انقطاع التيار الكهربائي">انقطاع التيار الكهربائي</option>
+            <option value="ارتفاع الجهد الكهربائي">ارتفاع الجهد الكهربائي</option>
+            <option value="انخفاض الجهد الكهربائي">انخفاض الجهد الكهربائي</option>
+            <option value="انخفاض منسوب المياه">انخفاض منسوب المياه</option>
+            <option value="بأمر إداري">بأمر إداري</option>
+            <option value="عطل آخر">عطل آخر</option>
+            <option value="بطلب العميل (الزراعة)">بطلب العميل (الزراعة) — لا يستوجب تعويضًا</option>
+          </select>
+          <div id="otherReasonGroup" class="hidden"><label for="otherReason">اكتب تفاصيل العطل</label><input id="otherReason" type="text" placeholder="وصف العطل الآخر"></div>
+          <p id="compensationHint" class="hint">التوقف من ناحية المحطة يُضاف إلى رصيد التعويض. طلب العميل لا يُضاف.</p>
+        </div>
+        <label for="notes">ملاحظات إضافية</label><textarea id="notes" rows="3" placeholder="ملاحظات اختيارية"></textarea>
+        <button id="saveButton" class="primary-button" type="submit">حفظ الحركة</button>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
     </section>
 
-    <section class="stats-grid">
-      <article class="stat-card">
-        <span class="stat-icon">▶</span>
-        <p>ساعات التشغيل</p>
-        <strong id="runHours">0.00</strong>
-        <small>ساعة خلال الشهر</small>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon stop-icon">Ⅱ</span>
-        <p>ساعات التوقف</p>
-        <strong id="stopHours">0.00</strong>
-        <small>ساعة خلال الشهر</small>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon percent-icon">%</span>
-        <p>نسبة التشغيل</p>
-        <strong id="runPercent">0%</strong>
-        <small>من إجمالي الوقت المسجل</small>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon event-icon">≡</span>
-        <p>عدد الحركات</p>
-        <strong id="eventCount">0</strong>
-        <small>حركة مسجلة خلال الشهر</small>
-      </article>
-    </section>
-
-    <section class="content-grid">
-      <section class="panel form-panel">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">تسجيل جديد</span>
-            <h3>تسجيل حركة المحطة</h3>
-          </div>
-          <span class="live-badge">● مباشر</span>
-        </div>
-
-        <form id="eventForm">
-          <label for="station">اسم المحطة</label>
-          <input id="station" type="text" placeholder="اكتب اسم المحطة" required>
-
-          <label for="operator">اسم المشغل</label>
-          <input id="operator" type="text" placeholder="اكتب اسم المشغل" required>
-
-          <label>نوع الحركة</label>
-          <div class="type-options">
-            <label class="type-option start-option">
-              <input type="radio" name="type" value="تشغيل" checked>
-              <span>▶ تشغيل المحطة</span>
-            </label>
-            <label class="type-option stop-option">
-              <input type="radio" name="type" value="إيقاف">
-              <span>Ⅱ إيقاف المحطة</span>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <div>
-              <label for="eventDate">التاريخ</label>
-              <input id="eventDate" type="date" min="2026-12-01" required>
-            </div>
-            <div>
-              <label for="eventTime">الوقت</label>
-              <input id="eventTime" type="time" required>
-            </div>
-          </div>
-
-          <div id="reasonGroup" class="hidden">
-            <label for="reason">سبب الإيقاف</label>
-            <select id="reason">
-              <option value="">اختر سبب الإيقاف</option>
-              <option>صيانة</option>
-              <option>عطل فني</option>
-              <option>انقطاع الكهرباء</option>
-              <option>انخفاض ضغط المياه</option>
-              <option>انتهاء الري</option>
-              <option>إيقاف اضطراري</option>
-              <option>سبب آخر</option>
-            </select>
-          </div>
-
-          <label for="notes">ملاحظات إضافية</label>
-          <textarea id="notes" rows="3" placeholder="اكتب أي ملاحظات (اختياري)"></textarea>
-
-          <button id="saveButton" class="primary-button" type="submit">
-            حفظ الحركة
-          </button>
-          <p id="formMessage" class="form-message" aria-live="polite"></p>
-        </form>
-      </section>
-
-      <section class="panel summary-panel">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">التقرير الزمني</span>
-            <h3>ملخص ساعات المحطة</h3>
-          </div>
-        </div>
-
-        <label for="reportMonth">اختر الشهر</label>
-        <input id="reportMonth" type="month" min="2026-12">
-
-        <div class="summary-total">
-          <span>إجمالي ساعات الفترة</span>
-          <strong id="elapsedHours">0.00 ساعة</strong>
-        </div>
-
-        <div class="progress-track">
-          <div id="runProgress" class="progress-run"></div>
-        </div>
-        <div class="progress-labels">
-          <span>تشغيل</span>
-          <strong id="progressPercent">0%</strong>
-          <span>توقف</span>
-        </div>
-
-        <div class="summary-details">
-          <div><span>إجمالي التشغيل</span><strong id="summaryRun">0.00</strong></div>
-          <div><span>إجمالي التوقف</span><strong id="summaryStop">0.00</strong></div>
-        </div>
-
-        <button id="refreshButton" class="secondary-button" type="button">
-          ↻ تحديث البيانات
-        </button>
-        <a id="sheetLink" class="sheet-link" href="#" target="_blank" rel="noopener">
-          فتح سجل Google Sheets ↗
-        </a>
-      </section>
-    </section>
-
-    <section class="panel log-panel">
-      <div class="section-heading log-heading">
-        <div>
-          <span class="eyebrow">سجل العمليات</span>
-          <h3>حركات التشغيل والإيقاف</h3>
-        </div>
-        <span id="logCount" class="count-badge">0 حركة</span>
+    <section class="panel summary-panel">
+      <div class="section-heading"><div><span class="eyebrow">التقرير الزمني</span><h3>ملخص ساعات المحطة</h3></div></div>
+      <label for="reportMonth">الشهر محل التقرير</label><input id="reportMonth" type="month" min="2026-12">
+      <div class="summary-total"><span>إجمالي ساعات التشغيل</span><strong id="elapsedHours">0.00 ساعة</strong><small>المستهدف: 18 ساعة لكل يوم تشغيل محسوب</small></div>
+      <div class="progress-track"><div id="runProgress" class="progress-run"></div></div>
+      <div class="progress-labels"><span>تشغيل</span><strong id="progressPercent">0%</strong><span>توقف</span></div>
+      <div class="summary-details">
+        <div><span>التشغيل الفعلي</span><strong id="summaryRun">0.00</strong></div>
+        <div><span>التوقف المسجل</span><strong id="summaryStop">0.00</strong></div>
+        <div><span>التعويض المستحق</span><strong id="compDue">0.00</strong></div>
+        <div><span>التعويض المنفذ</span><strong id="compPaid">0.00</strong></div>
+        <div class="wide"><span>رصيد التعويض المتبقي</span><strong id="compRemaining">0.00 ساعة</strong></div>
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>التاريخ</th>
-              <th>الوقت</th>
-              <th>المشغل</th>
-              <th>الحركة</th>
-              <th>السبب / الملاحظات</th>
-            </tr>
-          </thead>
-          <tbody id="eventsTable">
-            <tr><td colspan="5" class="empty-state">جارٍ تحميل السجل...</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <button id="refreshButton" class="secondary-button" type="button">↻ تحديث البيانات</button>
+      <a id="sheetLink" class="sheet-link" href="#" target="_blank" rel="noopener">فتح سجل Google Sheets ↗</a>
     </section>
+  </section>
 
-    <footer>
-      <p>FALCO STATION MONITOR</p>
-      <span>نظام متابعة وإدارة ساعات تشغيل المحطة</span>
-      <small>implemented by Falco-center</small>
-    </footer>
-  </main>
-
-  <script src="app.js"></script>
+  <section class="panel archive-panel">
+    <div class="section-heading"><div><span class="eyebrow">البحث والأرشيف</span><h3>استعراض سجل المحطة</h3></div><span id="logCount" class="count-badge">0 حركة</span></div>
+    <form id="searchForm" class="search-grid">
+      <div><label for="searchStation">اسم المحطة</label><input id="searchStation" type="search" placeholder="كل المحطات"></div>
+      <div><label for="searchOperator">اسم المشغل</label><input id="searchOperator" type="search" placeholder="كل المشغلين"></div>
+      <div><label for="searchMonth">الشهر والسنة</label><input id="searchMonth" type="month" min="2026-12"></div>
+      <div><label for="searchDay">يوم محدد (اختياري)</label><input id="searchDay" type="date" min="2026-12-01"></div>
+      <div class="search-actions"><button class="primary-button" type="submit">بحث في الأرشيف</button><button id="clearSearch" class="secondary-button" type="button">مسح البحث</button></div>
+    </form>
+    <div id="archiveSummary" class="archive-summary" aria-live="polite">اختر الشهر ثم اضغط بحث لعرض الحركات والتقارير.</div>
+    <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الوقت</th><th>المحطة</th><th>المشغل</th><th>الحركة</th><th>النظام</th><th>السبب / الملاحظات</th><th>تعويض؟</th></tr></thead><tbody id="eventsTable"><tr><td colspan="8" class="empty-state">جارٍ تحميل السجل...</td></tr></tbody></table></div>
+  </section>
+  <footer><p>FALCO STATION MONITOR</p><span>نظام متابعة وإدارة ساعات تشغيل المحطة</span><small>implemented by Falco-center</small></footer>
+</main>
+<script src="app.js"></script>
 </body>
-                                                                                  </html>
-
+</html>
