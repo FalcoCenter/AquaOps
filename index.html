@@ -108,8 +108,8 @@
   <section class="panel archive-panel">
     <div class="section-heading"><div><span class="eyebrow">البحث والأرشيف</span><h3>استعراض سجل المحطة</h3></div><span id="logCount" class="count-badge">0 حركة</span></div>
     <form id="searchForm" class="search-grid">
-      <div class="suggest-field"><label for="searchStation">اسم المحطة</label><input id="searchStation" type="search" list="stationSuggestions" placeholder="ابدأ بكتابة اسم المحطة" autocomplete="off"><datalist id="stationSuggestions"></datalist></div>
-      <div class="suggest-field"><label for="searchOperator">اسم المشغل</label><input id="searchOperator" type="search" list="operatorSuggestions" placeholder="ابدأ بكتابة اسم المشغل" autocomplete="off"><datalist id="operatorSuggestions"></datalist></div>
+      <div class="suggest-field autocomplete-wrap"><label for="searchStation">اسم المحطة</label><input id="searchStation" type="search" placeholder="اكتب اسم المحطة لعرض الاقتراحات" autocomplete="off" aria-autocomplete="list" aria-controls="stationSuggestions"><div id="stationSuggestions" class="autocomplete-list hidden" role="listbox"></div></div>
+      <div class="suggest-field autocomplete-wrap"><label for="searchOperator">اسم المشغل</label><input id="searchOperator" type="search" placeholder="اكتب اسم المشغل لعرض الاقتراحات" autocomplete="off" aria-autocomplete="list" aria-controls="operatorSuggestions"><div id="operatorSuggestions" class="autocomplete-list hidden" role="listbox"></div></div>
       <div><label for="searchMonth">الشهر والسنة</label><input id="searchMonth" type="month" min="2026-12"></div>
       <div><label for="searchDay">يوم محدد (اختياري)</label><input id="searchDay" type="date" min="2026-12-01"></div>
       <div class="search-actions"><button class="primary-button" type="submit">بحث في الأرشيف</button><button id="clearSearch" class="secondary-button" type="button">مسح البحث</button></div>
