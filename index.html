@@ -69,17 +69,36 @@
 
     <section class="panel summary-panel">
       <div class="section-heading"><div><span class="eyebrow">التقرير الزمني</span><h3>ملخص ساعات المحطة</h3></div></div>
-      <label for="reportMonth">الشهر محل التقرير</label><input id="reportMonth" type="month" min="2026-12">
-      <div class="summary-total"><span>إجمالي ساعات التشغيل</span><strong id="elapsedHours">0.00 ساعة</strong><small>المستهدف: 18 ساعة لكل يوم تشغيل محسوب</small></div>
-      <div class="progress-track"><div id="runProgress" class="progress-run"></div></div>
-      <div class="progress-labels"><span>تشغيل</span><strong id="progressPercent">0%</strong><span>توقف</span></div>
-      <div class="summary-details">
-        <div><span>التشغيل الفعلي</span><strong id="summaryRun">0.00</strong></div>
-        <div><span>التوقف المسجل</span><strong id="summaryStop">0.00</strong></div>
-        <div><span>التعويض المستحق</span><strong id="compDue">0.00</strong></div>
-        <div><span>التعويض المنفذ</span><strong id="compPaid">0.00</strong></div>
-        <div class="wide"><span>رصيد التعويض المتبقي</span><strong id="compRemaining">0.00 ساعة</strong></div>
+      <div class="report-filters">
+        <div><label for="reportMonth">الشهر محل التقرير</label><input id="reportMonth" type="month" min="2026-12"></div>
+        <div><label for="reportDay">اليوم محل التقرير</label><input id="reportDay" type="date" min="2026-12-01"></div>
       </div>
+      <section class="report-block">
+        <h4>ملخص الشهر</h4>
+        <div class="summary-total"><span>إجمالي ساعات التشغيل</span><strong id="elapsedHours">0.00 ساعة</strong><small>المستهدف: 18 ساعة لكل يوم تشغيل محسوب</small></div>
+        <div class="progress-track"><div id="runProgress" class="progress-run"></div></div>
+        <div class="progress-labels"><span>تشغيل</span><strong id="progressPercent">0%</strong><span>توقف</span></div>
+        <div class="summary-details">
+          <div><span>التشغيل الفعلي</span><strong id="summaryRun">0.00</strong></div>
+          <div><span>التوقف المسجل</span><strong id="summaryStop">0.00</strong></div>
+          <div><span>التعويض المستحق</span><strong id="compDue">0.00</strong></div>
+          <div><span>التعويض المنفذ</span><strong id="compPaid">0.00</strong></div>
+          <div class="wide"><span>رصيد التعويض المتبقي</span><strong id="compRemaining">0.00 ساعة</strong></div>
+        </div>
+      </section>
+      <section class="report-block daily-report">
+        <h4>ملخص اليوم المحدد</h4>
+        <div class="summary-total"><span>إجمالي ساعات اليوم</span><strong id="dayElapsedHours">0.00 ساعة</strong><small>المستهدف اليومي: 18 ساعة</small></div>
+        <div class="progress-track"><div id="dayRunProgress" class="progress-run"></div></div>
+        <div class="progress-labels"><span>تشغيل</span><strong id="dayProgressPercent">0%</strong><span>توقف</span></div>
+        <div class="summary-details">
+          <div><span>التشغيل الفعلي</span><strong id="dayRun">0.00</strong></div>
+          <div><span>التوقف المسجل</span><strong id="dayStop">0.00</strong></div>
+          <div><span>التعويض المستحق</span><strong id="dayCompDue">0.00</strong></div>
+          <div><span>التعويض المنفذ</span><strong id="dayCompPaid">0.00</strong></div>
+          <div class="wide"><span>رصيد التعويض المتبقي</span><strong id="dayCompRemaining">0.00 ساعة</strong></div>
+        </div>
+      </section>
       <button id="refreshButton" class="secondary-button" type="button">↻ تحديث البيانات</button>
       <a id="sheetLink" class="sheet-link" href="#" target="_blank" rel="noopener">فتح سجل Google Sheets ↗</a>
     </section>
