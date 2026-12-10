@@ -16,3 +16,6 @@
 
 /* Archive search suggestions and explicit search gate */
 .archive-hint{margin:14px 0;padding:13px 15px;border:1px dashed #55c8f255;border-radius:10px;color:var(--muted);font-size:12px;background:#55c8f20a}.archive-hint strong{color:#55c8f2}.suggest-field{min-width:0}.suggest-field input[list]{padding-left:38px}
+
+/* Live autocomplete dropdowns for archive search */
+.autocomplete-wrap{position:relative}.autocomplete-list{position:absolute;z-index:30;top:calc(100% - 1px);right:0;left:0;max-height:240px;overflow-y:auto;background:#0b192a;border:1px solid #55c8f2;border-radius:0 0 10px 10px;box-shadow:0 12px 28px #0008}.autocomplete-option{display:block;width:100%;padding:10px 12px;text-align:right;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px}.autocomplete-option:last-child{border-bottom:0}.autocomplete-option:hover,.autocomplete-option:focus{background:#55c8f21a;color:#55c8f2;outline:0}
