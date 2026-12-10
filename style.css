@@ -13,3 +13,6 @@
 
 /* AquaOps brand identity */
 .brand-icon{border-color:#55c8f2;color:#55c8f2;box-shadow:0 0 22px #55c8f222}.brand h1 span{color:#55c8f2}.brand p{letter-spacing:.25px}footer p{color:#55c8f2}
+
+/* Archive search suggestions and explicit search gate */
+.archive-hint{margin:14px 0;padding:13px 15px;border:1px dashed #55c8f255;border-radius:10px;color:var(--muted);font-size:12px;background:#55c8f20a}.archive-hint strong{color:#55c8f2}.suggest-field{min-width:0}.suggest-field input[list]{padding-left:38px}
