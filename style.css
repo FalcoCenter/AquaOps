@@ -10,3 +10,6 @@
 .report-block .summary-total{margin-top:0}
 .daily-report{border-color:#d6ad5840}
 @media(max-width:520px){.report-filters{grid-template-columns:1fr}}
+
+/* AquaOps brand identity */
+.brand-icon{border-color:#55c8f2;color:#55c8f2;box-shadow:0 0 22px #55c8f222}.brand h1 span{color:#55c8f2}.brand p{letter-spacing:.25px}footer p{color:#55c8f2}
