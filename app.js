@@ -12,7 +12,7 @@ function formatDate(value){if(!value)return"—";const p=String(value).slice(0,1
 function sumField(rows,key){return rows.reduce((s,r)=>s+num(r[key]),0);}
 function getSummaryDate(row){
   const keys=["date","dayDate","targetDate","seasonDate","dateKey","targetDay","day"];
-  for(const key of keys){const value=row?.[key];if(value!==undefined&&value!==null&&String(value).trim()){const s=String(value).trim();if(/^\\d{4}-\\d{2}-\\d{2}/.test(s))return s.slice(0,10);}}
+  for(const key of keys){const value=row?.[key];if(value!==undefined&&value!==null&&String(value).trim()){const s=String(value).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);}}
   return "";
 }
 function renderReport(prefix,rows,compensation){
