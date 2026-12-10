@@ -20,11 +20,10 @@ function renderReport(prefix,rows,compensation){
   const due=compensation?.dueHours??sumField(rows,"compensationDueHours");
   const paid=compensation?.paidHours??sumField(rows,"compensationPaidHours");
   const balance=compensation?.balanceHours??sumField(rows,"compensationBalanceHours");
-  const set=(id,value)=>{const el=$(prefix+id);if(el)el.textContent=value;};
-  set("ElapsedHours",fixed(elapsed)+" ساعة");set("Run",fixed(run)+" ساعة");set("Stop",fixed(stop)+" ساعة");
-  set("CompDue",fixed(due)+" ساعة");set("CompPaid",fixed(paid)+" ساعة");set("CompRemaining",fixed(balance)+" ساعة");
-  set("ProgressPercent",percent.toFixed(1)+"%");
-  const bar=$(prefix+"RunProgress");if(bar)bar.style.width=Math.min(100,percent)+"%";
+  const ids=prefix?{elapsed:"dayElapsedHours",run:"dayRun",stop:"dayStop",due:"dayCompDue",paid:"dayCompPaid",balance:"dayCompRemaining",percent:"dayProgressPercent",bar:"dayRunProgress"}:{elapsed:"elapsedHours",run:"summaryRun",stop:"summaryStop",due:"compDue",paid:"compPaid",balance:"compRemaining",percent:"progressPercent",bar:"runProgress"};
+  $(ids.elapsed).textContent=fixed(elapsed)+" ساعة";$(ids.run).textContent=fixed(run)+" ساعة";$(ids.stop).textContent=fixed(stop)+" ساعة";
+  $(ids.due).textContent=fixed(due)+" ساعة";$(ids.paid).textContent=fixed(paid)+" ساعة";$(ids.balance).textContent=fixed(balance)+" ساعة";
+  $(ids.percent).textContent=percent.toFixed(1)+"%";$(ids.bar).style.width=Math.min(100,percent)+"%";
 }
 function updateSummary(summary,events,data){
   const rows=summary||[],comp=data.compensation||{};
