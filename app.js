@@ -11,8 +11,19 @@ const fixed=v=>num(v).toFixed(2);
 function formatDate(value){if(!value)return"—";const p=String(value).slice(0,10).split("-");return p.length===3? p[2]+"/"+p[1]+"/"+p[0]:value;}
 function sumField(rows,key){return rows.reduce((s,r)=>s+num(r[key]),0);}
 function getSummaryDate(row){
-  const keys=["date","dayDate","targetDate","seasonDate","dateKey","targetDay","day"];
-  for(const key of keys){const value=row?.[key];if(value!==undefined&&value!==null&&String(value).trim()){const s=String(value).trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);}}
+  const keys=["date","dayDate","targetDate","seasonDate","dateKey","targetDay","target_day","dayKey","day_key","dateString","day","periodStart","startDate"];
+  for(const key of keys){
+    const value=row?.[key];
+    if(value===undefined||value===null||String(value).trim()==="")continue;
+    if(value instanceof Date&&!Number.isNaN(value.getTime()))return [value.getFullYear(),String(value.getMonth()+1).padStart(2,"0"),String(value.getDate()).padStart(2,"0")].join("-");
+    const s=String(value).trim();
+    let m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+    if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+    m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+    if(m)return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
+    const parsed=new Date(s);
+    if(!Number.isNaN(parsed.getTime()))return [parsed.getFullYear(),String(parsed.getMonth()+1).padStart(2,"0"),String(parsed.getDate()).padStart(2,"0")].join("-");
+  }
   return "";
 }
 function renderReport(prefix,rows,compensation){
